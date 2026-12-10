@@ -6,7 +6,8 @@ test("renders the authentication page and captures a screenshot", async ({
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/");
+  await page.goto("./");
+  await expect(page).toHaveURL(/\/rpg\/$/);
   await expect(
     page.getByRole("heading", { name: "Autenticação" }),
   ).toBeVisible();
