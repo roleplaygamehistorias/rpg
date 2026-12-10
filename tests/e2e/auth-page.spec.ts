@@ -28,7 +28,7 @@ test("renders the authentication page on desktop and mobile", async ({
   ).toBeVisible();
 
   await page.screenshot({
-    path: testInfo.outputPath(\`\${testInfo.project.name}-desktop.png\`),
+    path: testInfo.outputPath(testInfo.project.name + "-desktop.png"),
     fullPage: true,
   });
 
@@ -42,7 +42,7 @@ test("renders the authentication page on desktop and mobile", async ({
   expect(hasHorizontalOverflow).toBe(false);
 
   await page.screenshot({
-    path: testInfo.outputPath(\`\${testInfo.project.name}-mobile.png\`),
+    path: testInfo.outputPath(testInfo.project.name + "-mobile.png"),
     fullPage: true,
   });
 
