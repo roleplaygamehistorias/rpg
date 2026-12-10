@@ -1,27 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
+type Profile = { id: string; display_name: string | null; avatar_url: string | null };
+
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileChecked, setProfileChecked] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const loadProfile = useCallback(async (currentUser: User | null) => {
+    setProfile(null);
+    setProfileChecked(false);
+    if (!currentUser) return;
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, display_name, avatar_url")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+    if (error) setError(`Login realizado, mas não foi possível consultar o perfil: ${error.message}`);
+    setProfile(data);
+    setProfileChecked(true);
+  }, []);
+
   useEffect(() => {
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data, error }) => {
+    supabase.auth.getUser().then(async ({ data, error }) => {
       if (error) setError(error.message);
       setUser(data.user);
+      await loadProfile(data.user);
       setLoading(false);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      void loadProfile(nextUser);
     });
     return () => listener.subscription.unsubscribe();
-  }, []);
+  }, [loadProfile]);
 
   async function signIn() {
     setBusy(true);
@@ -42,6 +64,9 @@ export default function Home() {
     const supabase = createClient();
     const { error } = await supabase.auth.signOut();
     if (error) setError(error.message);
+    setUser(null);
+    setProfile(null);
+    setProfileChecked(false);
     setBusy(false);
   }
 
@@ -60,6 +85,14 @@ export default function Home() {
               <p>{user.user_metadata.full_name ?? "Conta Google"}</p>
               <p className="muted">{user.email}</p>
               <p className="success">Sessão autenticada pelo Supabase.</p>
+            </div>
+            <div className="profile-check">
+              <strong>Perfil no banco de dados</strong>
+              {!profileChecked ? <p className="status">Consultando public.profiles...</p> : profile ? (
+                <p className="success">Perfil encontrado · {profile.display_name ?? "Sem nome de exibição"}</p>
+              ) : (
+                <p className="error">Nenhum perfil encontrado para esta conta.</p>
+              )}
             </div>
             <button className="secondary" onClick={signOut} disabled={busy}>
               {busy ? "Aguarde..." : "Sair da conta"}
