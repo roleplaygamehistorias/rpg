@@ -1,6 +1,9 @@
 name: Build and validate
 
 on:
+  push:
+    branches:
+      - fix/github-pages-build
   workflow_dispatch:
 
 permissions:
