@@ -52,6 +52,8 @@
 
 - A criatura não terá uma fraqueza fatal simples ou um método básico de destruição. Ela é concebida como uma ameaça natural difícil de eliminar.
 - Suas limitações devem permitir atrasá-la, desviá-la, confundi-la ou contê-la em determinadas circunstâncias, sem oferecer uma solução universal.
+- A ingestão de determinados materiais capazes de prejudicar a metalização já acumulada em seu corpo pode ser eficaz contra ela. O efeito compromete ou interfere em sua estrutura metálica, mas não é letal.
+- Essa possibilidade não significa que qualquer material sem ferro seja nocivo. O prejuízo depende de propriedades específicas do material ingerido, ainda não definidas.
 - Interferências magnéticas podem ser exploradas como possibilidade de confundir sua percepção, mas seus efeitos e limites ainda não estão definidos.
 - A existência de articulações e partes móveis pode oferecer pontos de contenção ou dano localizado, sem implicar que isso seja suficiente para destruí-la.
 
@@ -62,5 +64,6 @@
 - A resistência pode aumentar com a massa incorporada; não tratar o crescimento como perda de agilidade ou mobilidade.
 - A reorganização estrutural ocorre preferencialmente em períodos sem fontes de alimento detectáveis ou convenientes nas proximidades; não assumir que ela interromperá a reorganização por qualquer estímulo distante.
 - Não definir ainda a duração, frequência exata ou vulnerabilidade durante a reorganização.
+- Materiais que prejudiquem a metalização representam uma forma de interferência não letal; não generalizar o efeito para todo material não metálico.
 - Registrar aqui os acontecimentos que precisam repercutir nos capítulos seguintes.
 - Sincronizar alterações relevantes com personagens, mundo, cronologia e estado atual.
