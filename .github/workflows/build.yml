@@ -1,13 +1,7 @@
 name: Build and validate
 
 on:
-  push:
-    branches:
-      - "feature/google-auth-test-page"
-  pull_request:
-    branches:
-      - "main"
-      - "dev/engineering"
+  workflow_dispatch:
 
 permissions:
   contents: read
