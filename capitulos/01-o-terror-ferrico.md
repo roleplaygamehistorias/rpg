@@ -41,6 +41,8 @@
 ### Crescimento e reorganização estrutural
 
 - Após ingerir uma quantidade suficiente de material, a criatura precisa reorganizar sua estrutura para incorporar e distribuir o material acumulado.
+- A reorganização ocorre preferencialmente quando o sistema de percepção não detecta fontes de alimento convenientes nas proximidades. Sem um alvo ou estímulo que justifique a busca, não há razão para gastar energia perseguindo algo; esse intervalo pode ser aproveitado para a reorganização.
+- A ausência de material detectável não precisa significar ausência absoluta de ferro no ambiente: significa que, naquele momento e alcance, não há uma fonte que provoque uma resposta de busca.
 - Essa reorganização é parte natural de seu crescimento, não uma doença ou falha.
 - O processo pode alterar a disposição, espessura e sobreposição das placas, além de consolidar os segmentos do corpo.
 - A massa acumulada aumenta principalmente sua resistência e robustez, sem comprometer sua mobilidade.
@@ -58,6 +60,7 @@
 - A escala da criatura deve acompanhar o quanto ela já se alimentou durante a história. Evitar retratá-la como grande antes que haja crescimento narrativamente justificado.
 - Registrar mudanças de tamanho, capacidades e aparência conforme a alimentação acumulada.
 - A resistência pode aumentar com a massa incorporada; não tratar o crescimento como perda de agilidade ou mobilidade.
-- Registrar como e quando ocorrem as reorganizações estruturais, sem assumir que sejam períodos de vulnerabilidade até essa característica ser definida.
+- A reorganização estrutural ocorre preferencialmente em períodos sem fontes de alimento detectáveis ou convenientes nas proximidades; não assumir que ela interromperá a reorganização por qualquer estímulo distante.
+- Não definir ainda a duração, frequência exata ou vulnerabilidade durante a reorganização.
 - Registrar aqui os acontecimentos que precisam repercutir nos capítulos seguintes.
 - Sincronizar alterações relevantes com personagens, mundo, cronologia e estado atual.
