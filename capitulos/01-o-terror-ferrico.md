@@ -15,6 +15,7 @@
 - O ferro consumido está ligado ao crescimento da criatura: sua escala ao longo da história será determinada pela quantidade de material que conseguiu consumir.
 - No início da história, ainda pouco alimentada, terá dimensões modestas, semelhantes às de uma pequena minhoca de jardim. Não começa como uma criatura gigantesca.
 - O crescimento poderá se refletir no comprimento e na espessura do corpo, bem como no porte e na robustez de suas placas metálicas.
+- A massa acumulada não deve prejudicar sua mobilidade. O crescimento tende a aumentar sua resistência estrutural, não a torná-la desajeitada.
 
 ### Estrutura e aparência
 
@@ -37,9 +38,26 @@
 - **Forma constricta:** o corpo se retrai e se enrola sobre si mesmo, formando uma concha encaracolada e blindada.
 - Na forma constricta, as escamas se recolhem e se sobrepõem para proteger as partes internas. A boca fica voltada para o centro da espiral, protegida pela estrutura externa.
 
+### Crescimento e reorganização estrutural
+
+- Após ingerir uma quantidade suficiente de material, a criatura precisa reorganizar sua estrutura para incorporar e distribuir o material acumulado.
+- Essa reorganização é parte natural de seu crescimento, não uma doença ou falha.
+- O processo pode alterar a disposição, espessura e sobreposição das placas, além de consolidar os segmentos do corpo.
+- A massa acumulada aumenta principalmente sua resistência e robustez, sem comprometer sua mobilidade.
+- A duração, frequência e vulnerabilidade durante essa reorganização ainda não foram definidas.
+
+### Limitações e vulnerabilidades — diretriz
+
+- A criatura não terá uma fraqueza fatal simples ou um método básico de destruição. Ela é concebida como uma ameaça natural difícil de eliminar.
+- Suas limitações devem permitir atrasá-la, desviá-la, confundi-la ou contê-la em determinadas circunstâncias, sem oferecer uma solução universal.
+- Interferências magnéticas podem ser exploradas como possibilidade de confundir sua percepção, mas seus efeitos e limites ainda não estão definidos.
+- A existência de articulações e partes móveis pode oferecer pontos de contenção ou dano localizado, sem implicar que isso seja suficiente para destruí-la.
+
 ## Notas de continuidade
 
 - A escala da criatura deve acompanhar o quanto ela já se alimentou durante a história. Evitar retratá-la como grande antes que haja crescimento narrativamente justificado.
 - Registrar mudanças de tamanho, capacidades e aparência conforme a alimentação acumulada.
+- A resistência pode aumentar com a massa incorporada; não tratar o crescimento como perda de agilidade ou mobilidade.
+- Registrar como e quando ocorrem as reorganizações estruturais, sem assumir que sejam períodos de vulnerabilidade até essa característica ser definida.
 - Registrar aqui os acontecimentos que precisam repercutir nos capítulos seguintes.
 - Sincronizar alterações relevantes com personagens, mundo, cronologia e estado atual.
