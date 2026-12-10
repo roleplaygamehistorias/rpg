@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - fix/github-pages-build
+      - release/**
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
