@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RPG — Teste de autenticação",
-  description: "Ambiente de teste de login Google com Supabase Auth.",
+  title: "RPG — Sua plataforma de jogo",
+  description: "Organize campanhas, personagens e sessões em um só lugar.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

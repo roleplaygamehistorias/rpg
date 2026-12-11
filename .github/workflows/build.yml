@@ -3,14 +3,18 @@ name: Build and validate
 on:
   push:
     branches:
-      - fix/github-pages-build
+      - feat/dashboard-neutral-ui
+  pull_request:
+    branches:
+      - main
+      - dev/engineering
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: build-and-validate
+  group: build-and-validate-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,25 +27,22 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Validate Supabase public configuration
         run: |
           if [[ -z "$NEXT_PUBLIC_SUPABASE_URL" || -z "$NEXT_PUBLIC_SUPABASE_ANON_KEY" ]]; then
             echo "::error::Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in GitHub Actions Variables."
             exit 1
           fi
-
       - name: Install dependencies
         run: npm install
-
+      - name: Lint
+        run: npm run lint
       - name: Build static website
         run: npm run build
-
       - name: Upload static website
         uses: actions/upload-artifact@v4
         with:
@@ -60,27 +61,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install
-
       - name: Download static website
         uses: actions/download-artifact@v4
         with:
           name: static-site
           path: out/
-
       - name: Install Playwright browser
         run: npx playwright install --with-deps ${{ matrix.browser }}
-
-      - name: Run browser test
+      - name: Run browser tests
         run: npx playwright test --project=${{ matrix.browser }}
-
       - name: Upload screenshots and test report
         if: always()
         uses: actions/upload-artifact@v4

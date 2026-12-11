@@ -8,5 +8,11 @@ export function createClient() {
     throw new Error("Configure NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY.");
   }
 
-  return createBrowserClient(url, key);
+  return createBrowserClient(url, key, {
+    auth: {
+      // The static page exchanges the OAuth code explicitly in app/page.tsx.
+      // Disable automatic URL detection to prevent a competing PKCE exchange.
+      detectSessionInUrl: false,
+    },
+  });
 }
