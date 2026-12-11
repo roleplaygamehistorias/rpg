@@ -34,9 +34,8 @@ test("renders the authenticated dashboard responsively", async ({ page }, testIn
     access_token: "test-access-token", refresh_token: "test-refresh-token", token_type: "bearer",
     expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user,
   };
-  await page.addInitScript((storedSession) => {
-    localStorage.setItem("sb-fbhhfwrzenrvnilkzbaa-auth-token", JSON.stringify(storedSession));
-  }, session);
+  const encodedSession = "base64-" + Buffer.from(JSON.stringify(session)).toString("base64url");
+  await page.context().addCookies([{ name: "sb-fbhhfwrzenrvnilkzbaa-auth-token", value: encodedSession, url: "http://127.0.0.1:4173" }]);
   await page.route("**/auth/v1/user**", async (route) => {
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(user) });
   });

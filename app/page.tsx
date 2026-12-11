@@ -16,7 +16,6 @@ function Dashboard({ user, profile, onSignOut, busy }: { user: User; profile: Pr
     { id: "overview", label: "Visão geral", symbol: "⌂" },
     { id: "campaigns", label: "Campanhas", symbol: "▤" },
     { id: "characters", label: "Personagens", symbol: "♙" },
-    { id: "library", label: "Biblioteca", symbol: "▣" },
   ];
   function goTo(id: string) {
     setActive(id);
@@ -31,6 +30,7 @@ function Dashboard({ user, profile, onSignOut, busy }: { user: User; profile: Pr
         <p className="nav-caption">ESPAÇO DE JOGO</p>
         <nav className="side-nav" aria-label="Navegação principal">
           {sections.map((item) => <button key={item.id} type="button" className={active === item.id ? "nav-link selected" : "nav-link"} onClick={() => goTo(item.id)}><span className="nav-symbol">{item.symbol}</span>{item.label}</button>)}
+          <button className="nav-link" type="button" disabled title="Biblioteca em preparação"><span className="nav-symbol">▣</span>Biblioteca</button>
         </nav>
         <div className="sidebar-bottom">
           <div className="account-row"><div className="avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt="" /> : initials}</div><div className="account-text"><strong>{name}</strong><span>{user.email}</span></div><button className="logout" onClick={onSignOut} disabled={busy} aria-label="Sair da conta" title="Sair da conta">↗</button></div>
@@ -38,7 +38,7 @@ function Dashboard({ user, profile, onSignOut, busy }: { user: User; profile: Pr
       </aside>
 
       <div className="main-area">
-        <header className="topbar"><div className="breadcrumb">Espaço de jogo <span>/</span> <strong>Visão geral</strong></div><div className="top-actions"><span className="online"><i />Conectado</span><button className="notification" type="button" aria-label="Notificações">♧</button><div className="avatar top-avatar">{initials}</div></div></header>
+        <header className="topbar"><div className="breadcrumb">Espaço de jogo <span>/</span> <strong>Visão geral</strong></div><div className="top-actions"><span className="online"><i />Sessão ativa</span><button className="notification" type="button" aria-label="Notificações" disabled title="Notificações em preparação">♧</button><div className="avatar top-avatar">{initials}</div></div></header>
         <div className="content" id="overview">
           <section className="welcome"><div><p className="eyebrow">SEU ESPAÇO DE JOGO</p><h1>Olá, {name}.</h1><p>Organize suas campanhas, personagens e sessões em um só lugar.</p></div><span className="workspace-chip">Central de atividades</span></section>
           <section className="stats" aria-label="Resumo da conta">
