@@ -99,7 +99,10 @@ export default function Home() {
     const redirectTo = `${window.location.origin}${getSiteBasePath()}/`;
     const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo },
+      options: {
+        redirectTo,
+        queryParams: { prompt: "select_account" },
+      },
     });
 
     if (signInError) {
