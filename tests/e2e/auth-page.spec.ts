@@ -18,6 +18,11 @@ test("renders the authentication page on desktop and mobile", async ({
     ),
   ).toBeVisible();
 
+  // A clean, signed-out browser should not report the absence of a session
+  // as an authentication failure.
+  await expect(page.getByText("Auth session missing!", { exact: true })).toHaveCount(0);
+  await expect(page.getByText(/PKCE code verifier not found in storage/i)).toHaveCount(0);
+
   const signInButton = page.getByRole("button", {
     name: "Entrar com Google",
   });
