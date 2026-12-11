@@ -67,16 +67,32 @@ export default function Home() {
         if (!active) return;
 
         if (callbackError) {
-          setError(`Não foi possível concluir o login: ${callbackError.message}`);
+          // A callback can be replayed after a prior successful exchange.
+          // Only report the PKCE error when there is no valid session.
+          const { data: existingUser } = await supabase.auth.getUser();
+          if (!existingUser.user) {
+            setError(`Não foi possível concluir o login: ${callbackError.message}`);
+          } else {
+            setError(null);
+          }
         } else {
-          window.history.replaceState({}, document.title, `${getSiteBasePath()}/`);
+          setError(null);
         }
+
+        // Remove the one-time authorization code whether the exchange succeeded
+        // or an already-established session made a replay harmless.
+        window.history.replaceState({}, document.title, `${getSiteBasePath()}/`);
       }
 
       const { data, error: sessionError } = await supabase.auth.getUser();
       if (!active) return;
 
-      if (sessionError) setError(sessionError.message);
+      // No session is the normal state for a signed-out visitor.
+      if (sessionError && sessionError.name !== "AuthSessionMissingError") {
+        setError(sessionError.message);
+      } else if (data.user) {
+        setError(null);
+      }
       setUser(data.user);
       await loadProfile(data.user);
 
@@ -117,6 +133,7 @@ export default function Home() {
     const { error: signOutError } = await supabase.auth.signOut();
 
     if (signOutError) setError(signOutError.message);
+    else setError(null);
     setUser(null);
     setProfile(null);
     setProfileChecked(false);
