@@ -53,7 +53,6 @@ export default function Home() {
       (_event, session) => {
         const nextUser = session?.user ?? null;
         setUser(nextUser);
-        void loadProfile(nextUser);
       },
     );
 
