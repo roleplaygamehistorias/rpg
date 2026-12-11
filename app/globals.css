@@ -15,6 +15,7 @@ h1 { margin: 18px 0 10px; font-size: 36px; }
 .account { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; }
 .avatar { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #344255; font-size: 22px; }
 .account p { margin: 5px 0; }
+.profile-check { grid-column: 1 / -1; min-width: 0; }
 .account .secondary { grid-column: 1 / -1; }
 .success { color: #8fe0b0; font-size: 13px; }
 .error { margin-top: 18px; color: #ff9e9e; }
