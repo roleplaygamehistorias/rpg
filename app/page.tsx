@@ -76,7 +76,11 @@ export default function Home() {
       const { data, error: sessionError } = await supabase.auth.getUser();
       if (!active) return;
 
-      if (sessionError) setError(sessionError.message);
+      // An unauthenticated visitor has no session by design; do not show this
+      // expected state as an application error.
+      if (sessionError && sessionError.name !== "AuthSessionMissingError") {
+        setError(sessionError.message);
+      }
       setUser(data.user);
       await loadProfile(data.user);
 
@@ -117,6 +121,7 @@ export default function Home() {
     const { error: signOutError } = await supabase.auth.signOut();
 
     if (signOutError) setError(signOutError.message);
+    else setError(null);
     setUser(null);
     setProfile(null);
     setProfileChecked(false);
